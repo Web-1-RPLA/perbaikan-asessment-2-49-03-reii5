@@ -1,15 +1,17 @@
 <?php
 require_once "koneksi.php";
 
-$id = $_GET["id"];
+if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
+    die("ID tidak valid.");
+}
 
-
-$sql = "DELETE FROM kamar WHERE id= '$id'";
+$id = (int)$_GET['id'];
+$sql = "DELETE FROM kamar WHERE id=$id";
 
 if (mysqli_query($conn, $sql)) {
-    header("refresh:3;url=kamar.php");
-    echo "<p>Data berhasil di hapus.</p>";
+    header("Location: kamar.php");
+    exit();
 } else {
-    echo "Ups, data gagal di hapus";
+    echo "Gagal menghapus data: " . mysqli_error($conn);
 }
 ?>

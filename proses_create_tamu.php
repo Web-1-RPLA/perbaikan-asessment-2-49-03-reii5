@@ -1,32 +1,35 @@
 <?php 
 require_once "koneksi.php";
 
-
-if (!isset($_POST['nama']) || $_POST['nama'] == "") {
-    echo "<p>nama tidak boleh kosong.</p>";
+if (!isset($_POST['nama']) || trim($_POST['nama']) == "") {
+    echo "<p>Nama tidak boleh kosong.</p>";
+    exit();
+}
+if (!isset($_POST['no_ktp']) || trim($_POST['no_ktp']) == "") {
+    echo "<p>No KTP tidak boleh kosong.</p>";
+    exit();
+}
+if (!isset($_POST['no_hp']) || trim($_POST['no_hp']) == "") {
+    echo "<p>No HP tidak boleh kosong.</p>";
+    exit();
+}
+if (!isset($_POST['alamat']) || trim($_POST['alamat']) == "") {
+    echo "<p>Alamat tidak boleh kosong.</p>";
     exit();
 }
 
-if (!isset($_POST['no_ktp']) || $_POST['no_ktp'] == "") {
-    echo "<p>nama 1tidak boleh kosong.</p>";
-    exit();
-}
+$nama   = mysqli_real_escape_string($conn, $_POST['nama']);
+$no_ktp = mysqli_real_escape_string($conn, $_POST['no_ktp']);
+$no_hp  = mysqli_real_escape_string($conn, $_POST['no_hp']);
+$alamat = mysqli_real_escape_string($conn, $_POST['alamat']);
 
-if (!isset($_POST['no_hp']) || $_POST['no_hp'] == "") {
-    echo "<p>nama2 tidak boleh kosong.</p>";
-    exit();
-}
+$sql = "INSERT INTO tamu (nama, no_ktp, no_hp, alamat) VALUES ('$nama', '$no_ktp', '$no_hp', '$alamat')";
 
-if (!isset($_POST['alamat']) || $_POST['alamat'] == "") {
-    echo "<p>nama3 tidak boleh kosong.</p>";
-    exit();
-}
-
-$sql = "INSERT INTO tamu (nama, no_ktp, no_hp, alamat) VALUES ('$_POST[nama]', '$_POST[no_ktp]', '$_POST[no_hp]', '$_POST[alamat]')";
 if (!mysqli_query($conn, $sql)) {
-    echo "gagal";
+    echo "Gagal menyimpan data: " . mysqli_error($conn);
     exit();
 }
 
 header("Location: tamu.php");
+exit();
 ?>

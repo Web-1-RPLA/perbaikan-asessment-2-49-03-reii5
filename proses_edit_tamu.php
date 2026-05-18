@@ -1,23 +1,22 @@
 <?php 
 require_once "koneksi.php";
 
-if (!isset($_POST['id']) || $_POST['id'] == "") {
-    echo "<p>id tidak ditemukan.</p>";
-    exit();
+if (!isset($_POST['id']) || !is_numeric($_POST['id'])) {
+    die("ID tidak valid.");
 }
-$id = $_POST['id'];
-$nama = $_POST['nama'];
-$noKtp = $_POST['no_ktp'];
-$noHP = $_POST['no_hp'];
-$alamat = $_POST['alamat'];
 
-$sql = "UPDATE tamu SET nama='$nama', no_ktp='$noKtp',  no_hp='$noHP',  alamat='$alamat'WHERE id=$id";
- 
+$id     = (int)$_POST['id'];
+$nama   = mysqli_real_escape_string($conn, $_POST['nama']);
+$no_ktp = mysqli_real_escape_string($conn, $_POST['no_ktp']);
+$no_hp  = mysqli_real_escape_string($conn, $_POST['no_hp']);
+$alamat = mysqli_real_escape_string($conn, $_POST['alamat']);
+
+$sql = "UPDATE tamu SET nama='$nama', no_ktp='$no_ktp', no_hp='$no_hp', alamat='$alamat' WHERE id=$id";
+
 if (mysqli_query($conn, $sql)) {
-    echo "<p>Data berhasil diupdate.</p>";
-    echo "<a href='index.php'>Kembali ke halaman utama</a>";
+    header("Location: tamu.php");
+    exit();
 } else {
     echo "<p>Error: " . mysqli_error($conn) . "</p>";
 }
-
 ?>

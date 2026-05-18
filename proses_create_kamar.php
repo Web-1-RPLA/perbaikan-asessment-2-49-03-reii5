@@ -1,32 +1,28 @@
 <?php 
 require_once "koneksi.php";
 
-
-if (!isset($_POST['nama']) || $_POST['nama'] == "") {
-    echo "<p>nama tidak boleh kosong.</p>";
-    exit();
+if (!isset($_POST['nomor_kamar']) || trim($_POST['nomor_kamar']) == "") {
+    echo "<p>Nomor kamar tidak boleh kosong.</p>"; exit();
+}
+if (!isset($_POST['tipe_kamar']) || $_POST['tipe_kamar'] == "") {
+    echo "<p>Tipe kamar tidak boleh kosong.</p>"; exit();
+}
+if (!isset($_POST['harga_per_malam']) || trim($_POST['harga_per_malam']) == "") {
+    echo "<p>Harga tidak boleh kosong.</p>"; exit();
 }
 
+$nomor_kamar    = mysqli_real_escape_string($conn, $_POST['nomor_kamar']);
+$tipe_kamar     = mysqli_real_escape_string($conn, $_POST['tipe_kamar']);
+$harga_per_malam = mysqli_real_escape_string($conn, $_POST['harga_per_malam']);
+$status         = 'Tersedia';
 
-// if (!isset($_POST['no_ktp']) || $_POST['no_ktp'] == "") {
-//     echo "<p>nama 1tidak boleh kosong.</p>";
-//     exit();
-// }
+$sql = "INSERT INTO kamar (nomor_kamar, tipe_kamar, harga_per_malam, status) VALUES ('$nomor_kamar', '$tipe_kamar', '$harga_per_malam', '$status')";
 
-// if (!isset($_POST['no_hp']) || $_POST['no_hp'] == "") {
-//     echo "<p>nama2 tidak boleh kosong.</p>";
-//     exit();
-// }
-
-// if (!isset($_POST['alamat']) || $_POST['alamat'] == "") {
-//     echo "<p>nama3 tidak boleh kosong.</p>";
-//     exit();}
-
-$sql = "INSERT INTO kamar (nomor_kamar, tipe_kamar, harga_per_malam, status) VALUES  ('$_POST[nama]', '$_POST[tipe]', '$_POST[harga]', '$_POST[status]')";
 if (!mysqli_query($conn, $sql)) {
-    echo "gagal";
+    echo "Gagal menyimpan: " . mysqli_error($conn);
     exit();
 }
 
 header("Location: kamar.php");
+exit();
 ?>
